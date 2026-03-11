@@ -1,0 +1,17 @@
+﻿@model StudentManagement.Models.Student
+
+<h2>Student Details</h2>
+
+<p>Name : @Model.Name</p>
+
+<p>Email : @Model.Email</p>
+
+<p>Age : @Model.Age</p>
+
+<p>Gender : @Model.Gender</p>
+
+<p>Department : @Model.Department.DepartmentName</p>
+
+<p>
+    @Html.ActionLink("Back to List", "Index")
+</p>

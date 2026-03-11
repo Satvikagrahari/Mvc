@@ -1,0 +1,55 @@
+﻿@model IEnumerable<StudentManagement.Models.Student>
+
+@{
+    ViewBag.Title = "Students List";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<p>
+    @Html.ActionLink("Create Student", "Create", "Student")
+</p>
+@using (Html.BeginForm("Search", "Student", FormMethod.Get))
+{
+    <input type="text" name="name" placeholder="Search student" />
+    <input type="submit" value="Search" />
+}
+@using (Html.BeginForm("FilterByDepartment", "Student", FormMethod.Get))
+{
+    @Html.DropDownList(
+    "departmentId",
+        new SelectList(
+            (IEnumerable<StudentManagement.Models.Department>)ViewBag.Departments,
+            "DepartmentId",
+            "DepartmentName"
+        )
+        
+    )
+
+<input type="submit" value="Filter" />
+}
+<table border="1">
+
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Department</th>
+        <th>Actions</th>
+    </tr>
+
+    @foreach (var student in Model)
+    {
+        <tr>
+            <td>@student.Name</td>
+            <td>@student.Email</td>
+            <td>@student.Department.DepartmentName</td>
+
+            <td>
+                @Html.ActionLink("Details", "Details", new { id = student.StudentId }) |
+                @Html.ActionLink("Edit", "Edit", new { id = student.StudentId }) |
+                @Html.ActionLink("Delete", "Delete", new { id = student.StudentId })
+            </td>
+        </tr>
+    }
+
+</table>

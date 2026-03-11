@@ -1,0 +1,52 @@
+﻿@model StudentManagement.Models.Student
+
+<h2>Student Registration</h2>
+@Html.ValidationSummary(true)
+@using (Html.BeginForm())
+{
+    <div>
+        @Html.LabelFor(m => m.Name)
+        @Html.TextBoxFor(m => m.Name)
+        @Html.ValidationMessageFor(m => m.Name)
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.Email)
+        @Html.TextBoxFor(m => m.Email)
+        @Html.ValidationMessageFor(m => m.Email)
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.Password)
+        @Html.PasswordFor(m => m.Password)
+        @Html.ValidationMessageFor(m => m.Password)
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.Age)
+        @Html.TextBoxFor(m => m.Age)
+        @Html.ValidationMessageFor(m => m.Age)
+    </div>
+
+    <div>
+        Gender
+        @Html.RadioButtonFor(m => m.Gender, "Male") Male
+        @Html.RadioButtonFor(m => m.Gender, "Female") Female
+    </div>
+
+    <div>
+        @Html.Label("Department")
+
+        @Html.DropDownListFor(
+        m => m.DepartmentId,
+        new SelectList((IEnumerable<StudentManagement.Models.Department>)ViewBag.Departments,
+        "DepartmentId",
+        "DepartmentName")
+      
+        )
+</div>
+
+<br />
+
+<input type="submit" value="Register" />
+}
